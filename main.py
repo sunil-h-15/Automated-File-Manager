@@ -14,13 +14,9 @@ from modules.file_operations import (
 )
 from modules.search_sort import collect_files, search_files, sort_files
 
-
-# ---------------- APPLICATION SETTINGS ----------------
-
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
-# Modern UI color palette
 BG_COLOR = "#0B1120"
 SIDEBAR_COLOR = "#111827"
 CARD_COLOR = "#1E293B"
@@ -49,15 +45,12 @@ class AutomatedFileManager(ctk.CTk):
 
         self.create_interface()
 
-    # ---------------- MAIN INTERFACE ----------------
 
     def create_interface(self):
 
-        # Main layout
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
-        # Sidebar
         self.sidebar = ctk.CTkFrame(
         self,
     width=220,
@@ -67,7 +60,6 @@ class AutomatedFileManager(ctk.CTk):
         self.sidebar.grid(row=0, column=0, sticky="nsew")
         self.sidebar.grid_propagate(False)
 
-        # Main content
         self.content = ctk.CTkFrame(
             self,
             corner_radius=0,
@@ -88,8 +80,6 @@ class AutomatedFileManager(ctk.CTk):
         self.create_dashboard()
         self.create_toolbar()
         self.create_file_table()
-
-    # ---------------- SIDEBAR ----------------
 
     def create_sidebar(self):
 
@@ -137,16 +127,11 @@ class AutomatedFileManager(ctk.CTk):
             font=("Arial", 11)
         ).pack(side="bottom", pady=20)
 
-            # ---------------- SEARCH FOCUS ----------------
-
     def focus_search(self):
         self.search_entry.focus_set()
 
-    # ---------------- DASHBOARD ----------------
-
     def create_dashboard(self):
 
-        # Dashboard header
         header = ctk.CTkFrame(
             self.content,
             fg_color="transparent"
@@ -191,7 +176,6 @@ class AutomatedFileManager(ctk.CTk):
             padx=10
         )
 
-        # Statistics container
         self.stats_frame = ctk.CTkFrame(
             self.content,
             fg_color="transparent"
@@ -264,7 +248,6 @@ class AutomatedFileManager(ctk.CTk):
 
             self.stat_labels[key] = number
 
-        # Archives information
         archive_frame = ctk.CTkFrame(
             self.content,
             fg_color=CARD_COLOR,
@@ -293,8 +276,6 @@ class AutomatedFileManager(ctk.CTk):
             pady=10
         )
 
-    # ---------------- SEARCH AND SORT TOOLBAR ----------------
-
     
     def create_toolbar(self):
 
@@ -315,7 +296,6 @@ class AutomatedFileManager(ctk.CTk):
 
         self.toolbar.grid_columnconfigure(0, weight=1)
 
-        # Search input
         self.search_entry = ctk.CTkEntry(
             self.toolbar,
             placeholder_text="🔍 Search files... Example: *.pdf",
@@ -336,7 +316,6 @@ class AutomatedFileManager(ctk.CTk):
             sticky="ew"
         )
 
-        # Search button
         ctk.CTkButton(
             self.toolbar,
             text="🔍 Search",
@@ -353,7 +332,6 @@ class AutomatedFileManager(ctk.CTk):
             padx=5
         )
 
-        # Sort by
         self.sort_option = ctk.CTkOptionMenu(
             self.toolbar,
             values=["Name", "Size", "Date", "Extension"],
@@ -374,7 +352,6 @@ class AutomatedFileManager(ctk.CTk):
             padx=5
         )
 
-        # Sort order
         self.sort_order = ctk.CTkOptionMenu(
             self.toolbar,
             values=["Ascending", "Descending"],
@@ -395,7 +372,6 @@ class AutomatedFileManager(ctk.CTk):
             padx=5
         )
 
-        # Reset button
         ctk.CTkButton(
             self.toolbar,
             text="↻ Reset",
@@ -412,7 +388,6 @@ class AutomatedFileManager(ctk.CTk):
             padx=5
         )
 
-        # Category filter
         self.category_option = ctk.CTkOptionMenu(
             self.toolbar,
             values=[
@@ -441,11 +416,8 @@ class AutomatedFileManager(ctk.CTk):
         )
 
 
-    # ---------------- FILE TABLE ----------------
-
     def create_file_table(self):
 
-        # Main file table container
         self.table_frame = ctk.CTkFrame(
             self.content,
             fg_color=CARD_COLOR,
@@ -464,7 +436,6 @@ class AutomatedFileManager(ctk.CTk):
         self.table_frame.grid_columnconfigure(0, weight=1)
         self.table_frame.grid_rowconfigure(1, weight=1)
 
-        # Table heading
         heading = ctk.CTkFrame(
             self.table_frame,
             fg_color="#263449",
@@ -507,7 +478,7 @@ class AutomatedFileManager(ctk.CTk):
                 sticky="ew" if column == 1 else ""
             )
 
-        # Scrollable file list
+       
         self.file_list_frame = ctk.CTkScrollableFrame(
             self.table_frame,
             label_text="📂 Files",
@@ -526,7 +497,7 @@ class AutomatedFileManager(ctk.CTk):
             pady=8
         )
 
-        # Action buttons container
+      
         self.action_frame = ctk.CTkFrame(
             self.content,
             fg_color="transparent",
@@ -585,7 +556,7 @@ class AutomatedFileManager(ctk.CTk):
                 pady=8
             )
 
-        # Status information
+       
         self.status_label = ctk.CTkLabel(
             self.content,
             text="Select a folder to get started.",
@@ -601,7 +572,6 @@ class AutomatedFileManager(ctk.CTk):
         )
 
 
-    # ---------------- SELECT FOLDER ----------------
 
     def select_folder(self):
 
@@ -619,7 +589,6 @@ class AutomatedFileManager(ctk.CTk):
 
             self.refresh_files()
 
-    # ---------------- REFRESH FILES ----------------
 
     def refresh_files(self):
 
@@ -652,7 +621,7 @@ class AutomatedFileManager(ctk.CTk):
         except (OSError, ValueError) as error:
             messagebox.showerror("Scan Error", str(error))
 
-    # ---------------- UPDATE DASHBOARD ----------------
+  
 
     def update_dashboard(self):
 
@@ -694,11 +663,11 @@ class AutomatedFileManager(ctk.CTk):
             text=f"Archives: {counts['Archives']}"
         )
 
-    # ---------------- DISPLAY FILE ROWS ----------------
+   
 
     def display_file_rows(self):
 
-        # Clear previous rows
+       
         for widget in self.file_list_frame.winfo_children():
             widget.destroy()
 
@@ -713,7 +682,7 @@ class AutomatedFileManager(ctk.CTk):
             ).pack(pady=40)
             return
 
-        # Table header
+       
         header = ctk.CTkFrame(
             self.file_list_frame,
             fg_color="#263449",
@@ -850,7 +819,7 @@ class AutomatedFileManager(ctk.CTk):
             self.file_checkboxes.append(checkbox)
 
 
-    # ---------------- FILE SELECTION ----------------
+    
 
     def update_selection(self, path, checked):
 
@@ -874,8 +843,7 @@ class AutomatedFileManager(ctk.CTk):
 
         return list(self.selected_files)
 
-    # ---------------- SEARCH ----------------
-
+   
     def search(self):
 
         if not self.current_folder:
@@ -910,7 +878,7 @@ class AutomatedFileManager(ctk.CTk):
     def focus_search(self):
         self.search_entry.focus_set()
 
-            # ---------------- CATEGORY FILTER ----------------
+           
 
     def filter_category(self, category):
 
@@ -934,7 +902,7 @@ class AutomatedFileManager(ctk.CTk):
             text=f"{len(self.displayed_files)} {category} file(s) found."
         )
 
-    # ---------------- SORT ----------------
+  
 
     def apply_sort(self):
 
@@ -942,7 +910,7 @@ class AutomatedFileManager(ctk.CTk):
             return
 
         try:
-            # Sort current search results, or all files if no search is active
+           
             files_to_sort = self.displayed_files
 
             sort_mapping = {
@@ -970,7 +938,7 @@ class AutomatedFileManager(ctk.CTk):
         except (OSError, ValueError) as error:
             messagebox.showerror("Sort Error", str(error))
 
-    # ---------------- ORGANIZE FILES ----------------
+   
 
     def organize_files(self):
 
@@ -1066,7 +1034,7 @@ class AutomatedFileManager(ctk.CTk):
         except (OSError, ValueError) as error:
             messagebox.showerror("Create Error", str(error))
 
-    # ---------------- CREATE FOLDER ----------------
+   
 
     def create_new_folder(self):
 
@@ -1102,8 +1070,7 @@ class AutomatedFileManager(ctk.CTk):
         except (OSError, ValueError) as error:
             messagebox.showerror("Create Error", str(error))
 
-    # ---------------- RENAME ----------------
-
+   
     def rename_selected(self):
 
         selected = self.get_selected_files()
@@ -1143,7 +1110,7 @@ class AutomatedFileManager(ctk.CTk):
         except (OSError, ValueError) as error:
             messagebox.showerror("Rename Error", str(error))
 
-    # ---------------- COPY ----------------
+   
 
     def copy_selected(self):
 
@@ -1178,7 +1145,7 @@ class AutomatedFileManager(ctk.CTk):
         except (OSError, ValueError) as error:
             messagebox.showerror("Copy Error", str(error))
 
-    # ---------------- MOVE ----------------
+    
 
     def move_selected(self):
 
@@ -1213,7 +1180,7 @@ class AutomatedFileManager(ctk.CTk):
         except (OSError, ValueError) as error:
             messagebox.showerror("Move Error", str(error))
 
-    # ---------------- DELETE ----------------
+   
 
     def delete_selected(self):
 
@@ -1245,7 +1212,6 @@ class AutomatedFileManager(ctk.CTk):
             messagebox.showerror("Delete Error", str(error))
 
 
-# ---------------- START APPLICATION ----------------
 
 if __name__ == "__main__":
 
